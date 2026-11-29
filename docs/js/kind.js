@@ -25,7 +25,7 @@ export function darfHeute(k, fuerTest = false) {
   if (E.ruhetage.indexOf(jetzt.getDay()) >= 0 && K.extraSitzung !== heute()) return { ok: false, grund: `Heute ist Ruhetag (${WOCHENTAG[jetzt.getDay()]}). Ausruhen hilft dem Kopf beim Merken.` };
   const min = (K.tagesMinuten[heute()] || 0);
   if (fuerTest) {
-    if (K.testTage.indexOf(heute()) >= 0 && !(K.test && K.testLaeuftHeute === heute())) return { ok: false, grund: 'Für heute ist die Expedition geschafft. Morgen geht es weiter!' };
+    if (K.testTage.indexOf(heute()) >= 0 && !(K.test && K.testLaeuftHeute === heute()) && K.extraTest !== heute()) return { ok: false, grund: 'Für heute ist die Expedition geschafft. Morgen geht es weiter!' };
     return { ok: true };
   }
   const fertigHeute = K.verlauf.filter(v => v.datum === heute()).length;
@@ -116,6 +116,7 @@ function starteTestTag(k) {
     if (T.fertig()) return testFertig(k);
     const plan = T.tagBeginnen();
     if (!plan) return testFertig(k);
+    if (K.testTage.indexOf(heute()) >= 0) K.extraTest = null; // Extra-Stück der Eltern ist damit verbraucht
     K.testTage.push(heute()); K.testLaeuftHeute = heute(); K.blockStart = Date.now();
     sichereTest(k);
   }

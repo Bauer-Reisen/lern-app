@@ -230,7 +230,9 @@ function einstellungen(el) {
       h('label', null, 'Ruhetage'), tage, h('div', { class: 'leise' }, 'Empfehlung: Mi und So – ' + GRUND.ruhetage),
       h('label', null, 'Gesperrt ab (bis 6 Uhr morgens)'), zeit, h('div', { class: 'leise' }, `Empfehlung: ${Em.sperreAb} – ${GRUND.sperreAb}`),
       h('label', null, 'Zweite Runde am Tag'), zweite, h('div', { class: 'leise' }, GRUND.zweite),
-      knopf('Heute eine Extra-Runde erlauben', () => { K.extraSitzung = heute(); sichere(); dialog('Erlaubt', h('p', null, `${KIND_INFO[k].name} darf heute noch eine Runde machen (auch an einem Ruhetag).`)); }, 'zweit'),
+      K.phase === 'test'
+        ? knopf('Heute ein Extra-Stück der Expedition erlauben', () => { K.extraSitzung = heute(); K.extraTest = heute(); sichere(); dialog('Erlaubt', h('p', null, `${KIND_INFO[k].name} darf heute noch ein Stück der Expedition machen (auch an einem Ruhetag). Am besten mit einer Pause von mindestens einer Stunde dazwischen – ausgeruht misst die App genauer.`)); }, 'zweit')
+        : knopf('Heute eine Extra-Runde erlauben', () => { K.extraSitzung = heute(); sichere(); dialog('Erlaubt', h('p', null, `${KIND_INFO[k].name} darf heute noch eine Runde machen (auch an einem Ruhetag).`)); }, 'zweit'),
       h('label', null, h("input", { type: 'checkbox', checked: E.heft !== false, style: 'min-height:auto', onchange: (e) => { E.heft = e.target.checked; sichere(); } }), ' Heft-Bausteine (' + HEFT_NAME[k] + ')'), h('div', { class: 'leise' }, 'Empfehlung: ein – ' + GRUND.heft),
       zahl('heftHinweisMin', 1, 15, 'Heft-Hinweis nach (Minuten)'),
       k === 'sternwarte' ? h('label', null, h('input', { type: 'checkbox', checked: E.vorlesen !== false, style: 'min-height:auto', onchange: (e) => { E.vorlesen = e.target.checked; sichere(); } }), ' Mathe-Aufgaben automatisch vorlesen') : null,
