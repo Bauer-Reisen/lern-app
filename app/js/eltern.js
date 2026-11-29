@@ -95,6 +95,26 @@ function spanneZeile(b) {
     h('div', { class: 'skalaleiste' }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => h('span', null, 'Kl. ' + k))));
 }
 
+// Vorläufiger Stand während der Expedition: Spanne (90 %), Zahl der Aufgaben, oberes Ende erreicht?
+function zwischenstand(K, zeilen) {
+  const kl = Number(K.klasse) || 1, oben = kl * 10 + 10; // Ende der eingestellten Klasse
+  const aussage = (r) => {
+    if (r.rater) return 'unsicher (viele sehr schnelle Antworten)';
+    if (r.lo >= oben) return '✅ sicher über Klasse ' + kl;
+    if (r.hi - r.lo > 30) return 'noch zu wenige Aufgaben';
+    if (r.ls >= oben) return 'eher über Klasse ' + kl + ', noch nicht sicher';
+    if (r.hi < kl * 10) return 'unter Klasse ' + kl;
+    return 'im Bereich von Klasse ' + kl;
+  };
+  const zeile = (r) => h('tr', null, h('td', null, r.name),
+    h('td', null, h('strong', null, aussage(r)), h('div', { class: 'leise' }, spanneText(r.lo, r.hi) + (r.decke ? ' – schwerste Aufgaben dieser Stufe gelöst' : ''))),
+    h('td', null, String(r.n)));
+  return h('div', { class: 'karte' }, h('h2', null, 'Zwischenstand (vorläufig)'),
+    h('p', null, `Eingestellte Klasse: ${kl}. Grau steht die Spanne, in der der wahre Stand mit 90 % Sicherheit liegt.`),
+    h('table', { class: 'einfach' }, h('tr', null, h('th', null, 'Bereich'), h('th', null, 'Einschätzung'), h('th', null, 'Aufgaben')), ...zeilen.map(zeile)),
+    h('p', { class: 'leise' }, 'Wichtig: Das ist ein Zwischenstand, kein Schultest. Mit wenigen Aufgaben ist die Spanne noch breit; bis zum Ende der Expedition wird sie schmaler. Aussagekräftig ist vor allem, ob die ganze Spanne über der eingestellten Klasse liegt.'));
+}
+
 // ---------- Profil eines Kindes ----------
 function profil(k, el) {
   if (!el) return;
@@ -104,6 +124,7 @@ function profil(k, el) {
     const T = K.test ? holeTest(k) : null;
     teile.push(h('div', { class: 'karte' }, h('h2', null, 'Expedition läuft'), h('p', null, `${K.testTage.length} Testtag(e): ${K.testTage.join(', ') || '–'}.`),
       T ? h('p', { class: 'leise' }, `Bisher ${T.antworten.length} Antworten. Raten erkannt: ${T.events.rateBloecke}×, Müdigkeit: ${T.events.muedeFlags}×, schwache Tage: ${T.events.schwacheTage}.`) : null));
+    if (T) { try { const zw = berichtTest(T.ergebnis()).filter(r => r.n > 0); if (zw.length) teile.push(zwischenstand(K, zw)); } catch (e) { /* Zwischenstand ist nur eine Zugabe */ } }
   } else {
     const erg = testErgebnis(k);
     const kopf = h('div', { class: 'karte' }, h('h2', null, 'Einstufung je Bereich'), ...einstufung(k).map(spanneZeile));
