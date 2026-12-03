@@ -46,6 +46,8 @@ export const vorleseDauerMs = (text, rate = 0.9) => Math.round((1500 + 90 * Stri
 const rechen = (wort) => (m, a, off, str) => (/^[xy]$/.test(a) && off > 0 && /[A-Za-zÄÖÜäöüß]/.test(str[off - 1]) ? m : a + ' ' + wort + ' ');
 export function fuerStimme(text) {
   return String(text)
+    // „42. 24“ (Antworten mit Punkt getrennt) liest die Stimme sonst als „zweiundvierzigster“
+    .replace(/(\d)\.(?=\s+\d|\s*$)/g, '$1,')
     .replace(/(\d{1,2}):(\d{2})\s*Uhr/g, '$1 Uhr $2')
     .replace(/=\s*[?□]\s*$/g, ' = wie viel?')
     .replace(/[?□](?=\s*[+−–·×:=])/g, 'wie viel')

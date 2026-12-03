@@ -177,6 +177,14 @@ if (spanneText(18, 5) !== 'zwischen vor Klasse 1 und Klasse 1, Ende') F('Spanne 
     if (migriere(JSON.parse(JSON.stringify(Z1))).kinder.insel.klasseSeit !== 2026) F('Migration nicht wiederholbar');
   }
 }
+// 1.16.2: Merk-Seite ersetzt die Lücke durch das Ergebnis; Stimme liest „42. 24“ nicht als Ordnungszahl
+{
+  const a = heftTexte({ art: 'rechnung', text: '43 + 19 = ?', loesung: '62' }), b = heftTexte({ art: 'rechnung', text: '5 = 2 + □', loesung: '3' });
+  if (a.zeigen !== '43 + 19 = 62' || a.abrufSichtbar !== '43 + 19 = ?') F('Merk-Rechnung falsch: ' + a.zeigen + ' / ' + a.abrufSichtbar);
+  if (b.zeigen !== '5 = 2 + 3') F('Merk-Rechnung mit Kästchen falsch: ' + b.zeigen);
+  const { fuerStimme } = await import('../app/js/sprache.js');
+  if (/42\./.test(fuerStimme('Welche Zahl ist größer? 42. 24'))) F('Stimme: „42.“ wird als Ordnungszahl gelesen');
+}
 // 1.15.0: Starkes Sternwarte-Kind mit langsamem Tippen bekommt keine Erstklass-Aufgaben (Grundaufgaben/Nachprüfung)
 {
   const rngS = erzeugeRng(7); const thS = { RE: lsZuTheta(65, 'M'), SA: lsZuTheta(62, 'M'), LV: lsZuTheta(60, 'L'), HV: lsZuTheta(60, 'L'), GA: lsZuTheta(30, 'M') };

@@ -65,7 +65,10 @@ const ART = {
 };
 export function heftTexte(inhalt, heft = 'Inselbuch') {
   const a = ART[inhalt.art] || ART.wort;
-  const zeigen = inhalt.art === 'rechnung' ? `${inhalt.text} ${inhalt.loesung}` : inhalt.text;
+  // Rechnung: Lücke („?“ oder „□“) durch das Ergebnis ersetzen – nicht hinten anhängen („43 + 19 = ? 62“)
+  const t = String(inhalt.text || '').trim(), mitLuecke = /[?□]/.test(t);
+  const zeigen = inhalt.art !== 'rechnung' ? inhalt.text : mitLuecke ? t.replace(/[?□]/, inhalt.loesung) : `${t.replace(/\s*=\s*$/, '')} = ${inhalt.loesung}`;
+  const ohneLoesung = mitLuecke ? t : `${t.replace(/\s*=\s*$/, '')} = ?`;
   const kurz = inhalt.art === 'zahl' ? 'eine Zahl' : inhalt.art === 'rechnung' ? 'eine Rechnung' : 'ein Wort';
   return {
     zeigen,
@@ -73,8 +76,8 @@ export function heftTexte(inhalt, heft = 'Inselbuch') {
     vorlesen: `Schreib ${a.diese} ins ${heft}: ${zeigen}`,
     vergleich: `So schreibt man ${a.die}:`,
     abrufFrage: inhalt.art === 'rechnung'
-      ? `Letztes Mal hast du diese Rechnung ins ${heft} geschrieben: ${inhalt.text} Was kommt heraus? Sag es oder schreib es.`
+      ? `Letztes Mal hast du diese Rechnung ins ${heft} geschrieben: ${ohneLoesung} Was kommt heraus? Sag es oder schreib es.`
       : `Letztes Mal hast du ${kurz} ins ${heft} geschrieben. Hör zu: ${inhalt.text}. Wie schreibt man ${inhalt.art === 'zahl' ? 'sie' : 'es'}? Sag es oder schreib es.`,
-    abrufSichtbar: inhalt.art === 'rechnung' ? `${inhalt.text} ?` : `Hör zu und schreib ${a.die}.`,
+    abrufSichtbar: inhalt.art === 'rechnung' ? ohneLoesung : `Hör zu und schreib ${a.die}.`,
   };
 }
