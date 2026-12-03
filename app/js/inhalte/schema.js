@@ -173,7 +173,7 @@ export const SCHEMAS = {
     geschichte(w, u, k, P) {
       const [b1, bn, bg, bd] = k.beh;
       const s1 = [{ t: `${P.name} hat ${zf(w.m1)} ${bn}.`, key: 'm1' }, { t: `Darin sind zusammen ${zf(w.w1)} ${k.ding}.`, key: 'w1', bezug: true }, { t: `In ${jedDat(bg)} ${b1} sind gleich viele.`, key: null, bezug: true }];
-      if (u === 'w2') return { s: s1, f: `Wie viele ${k.ding} sind in ${zf(w.m2)} ${bd}?` };
+      if (u === 'w2') return { s: s1, f: `Wie viele ${k.ding} wären in ${zf(w.m2)} solchen ${bd}?` };
       return { s: s1, f: `Wie viele ${bn} braucht man für ${zf(w.w2)} ${k.ding}?` };
     },
     fehlt: (w, k) => ({ m1: `wie viele ${k.beh[1]} es sind`, w1: `wie viele ${k.ding} es zusammen sind`, m2: `um wie viele ${k.beh[1]} es geht`, w2: `um wie viele ${k.ding} es geht` }),

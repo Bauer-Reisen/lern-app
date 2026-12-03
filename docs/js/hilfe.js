@@ -36,6 +36,7 @@ export function zeigeTour(fertig) {
 
 // Neuigkeiten je Version (neueste oben)
 export const NEWS = [
+  { version: '1.17.0', punkte: ['Alle Aufgaben wurden neu geprüft – so, wie das Kind sie sieht und hört. Verbessert: Klammer-Aufgaben und negative Zahlen werden richtig vorgelesen, Geldbeträge mit zwei Nachkommastellen (1,30 €), echtes Minuszeichen, passendes Fahrzeug zur Geschwindigkeit, eindeutige Tabellenfragen.', 'Lesen: 6 neue, anspruchsvolle Texte mit je 4 Fragen bis Klasse 10 (z. B. Wem kann man glauben? Was ist nur ein Einzelfall? Was bedeutet ein Bild im Text?).'] },
   { version: '1.16.2', punkte: ['Merk-Seite im Heft: Das Ergebnis steht jetzt an der richtigen Stelle (43 + 19 = 62 statt „43 + 19 = ? 62“).', 'Vorlesen: Antwort-Zahlen wie „42“ werden nicht mehr als „zweiundvierzigster“ gelesen.'] },
   { version: '1.16.1', punkte: ['Ins Heft kommen nur noch Aufgaben, die man ohne Bild lösen kann (vorher konnte z. B. „Wie viele Punkte siehst du?“ ohne die Punkte erscheinen).'] },
   { version: '1.16.0', punkte: ['Grundaufgaben (z. B. 7 · 8) zeigen jetzt deutlich „⚡ Blitzrunde“ – nur dort zählt das Tempo, und das Kind weiß es.', 'Wer bei einer Grundaufgabe sehr lange braucht (z. B. abgelenkt oder kurz weg), wird dafür nicht mehr als langsam gewertet – die Antwort zählt einfach nicht fürs Tempo.', 'Alle anderen Aufgaben werden wie bisher nur nach richtig oder falsch bewertet, die Zeit senkt dort nie das Niveau.'] },

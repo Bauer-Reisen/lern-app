@@ -381,6 +381,8 @@ export const LESEN = [
           frage = `Welches Kind ${gew.map(c => c.satz).join(' und ')}?`;
         }
         if (kand.length !== 1) continue;
+        // „A oder B und nicht C“ kann man auch als „A oder (B und nicht C)“ lesen – nur nehmen, wenn beide Lesarten dasselbe Kind ergeben
+        if (st.oder) { const [c1, c2, c3] = gew; const alt = zeilen.filter(z => c1.f(z) || (c2.f(z) && !c3.f(z))); if (alt.length !== 1 || alt[0] !== kand[0]) continue; }
         const richtig = kand[0].name;
         const { wahl, antwort } = auswahl(r, richtig, r.mischen(namen.filter(n => n !== richtig)));
         const tabelle = { kopf: ['Name', 'Alter', 'Haustier', 'Hobby'], zeilen: zeilen.map(z => [z.name, String(z.alter), z.tier, z.hobby]) };

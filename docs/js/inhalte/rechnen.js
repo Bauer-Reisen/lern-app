@@ -3,7 +3,9 @@
 // pruef.ausdruck wird im Prüfskript unabhängig ausgerechnet (eigener Rechner, nicht dieser Code).
 import { zf, ggT, kgV, auswahl } from './werkzeug.js';
 
-const R = (text, ausdruck, wert, mehr = {}) => ({ text, antwort: wert, art: 'zahl', pruef: { ausdruck }, ...mehr });
+// Sichtbare Texte: echtes Minuszeichen statt Bindestrich (-13 → −13), „1x“ → „x“, „-1x“ → „−x“
+const minus = (s) => (typeof s === 'string' ? s.replace(/(^|[\s(=|])-(\d)/g, '$1−$2').replace(/(^|[\s(=])1x/g, '$1x').replace(/(^|[\s(=])−1x/g, '$1−x') : s);
+const R = (text, ausdruck, wert, mehr = {}) => ({ text: minus(text), antwort: wert, art: 'zahl', pruef: { ausdruck }, ...mehr, hinweis: minus(mehr.hinweis), erklaerung: minus(mehr.erklaerung) });
 const hatUebertrag = (a, b) => { while (a || b) { if ((a % 10) + (b % 10) >= 10) return true; a = Math.floor(a / 10); b = Math.floor(b / 10); } return false; };
 const uebertraege = (a, b) => { let n = 0, c = 0; while (a || b) { const s = (a % 10) + (b % 10) + c; c = s >= 10 ? 1 : 0; n += c; a = Math.floor(a / 10); b = Math.floor(b / 10); } return n; };
 const entbuendeln = (a, b) => { let n = 0, c = 0; while (a) { const d = (a % 10) - c - (b % 10); c = d < 0 ? 1 : 0; n += c; a = Math.floor(a / 10); b = Math.floor(b / 10); } return n; };

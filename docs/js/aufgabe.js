@@ -199,7 +199,7 @@ export function loesungText(auf) {
   if (auf.art === 'bruch') return `${auf.antwort.z}/${auf.antwort.n}`;
   return zf(auf.antwort) + (auf.einheit ? ' ' + auf.einheit : '');
 }
-function baueSprechtext(auf) {
+export function baueSprechtext(auf) {
   const teile = [];
   if (auf.skala === 'HV' && auf.hvFrage) return (auf.text && !auf.textBild && !/Hör gut zu/.test(auf.hvFrage) ? auf.text + ' ' : '') + auf.hvFrage + ' ' + (auf.wahl && !auf.bildWahl ? 'Die Antworten: ' + auf.wahl.join('. ') : '');
   if (auf.sprech) teile.push(auf.sprech);

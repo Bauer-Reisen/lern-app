@@ -93,7 +93,7 @@ export const SACH = [
       if (st.art === 'muenzen') { const a = r.zahl(1, 4), b = r.zahl(1, 4); return { text: `Mia hat ${a === 1 ? 'eine 2-Euro-Münze' : a + ' Zwei-Euro-Münzen'} und ${b === 1 ? 'eine 1-Euro-Münze' : b + ' Ein-Euro-Münzen'}. Wie viele Euro sind das zusammen?`, art: 'zahl', antwort: 2 * a + b, pruef: { ausdruck: `2*${a}+${b}` }, hinweis: 'Zähle erst die Zwei-Euro-Münzen in Zweierschritten.', erklaerung: `${a} · 2 € + ${b} · 1 € = ${2 * a + b} €.` }; }
       if (st.art === 'euroCent') { const e = r.zahl(1, 9), c = r.zahl(1, 19) * 5; return { text: `Wie viele Cent sind ${e} Euro und ${c} Cent?`, art: 'zahl', antwort: e * 100 + c, pruef: { ausdruck: `${e}*100+${c}` }, hinweis: '1 Euro hat 100 Cent.', erklaerung: `${e} · 100 + ${c} = ${e * 100 + c} Cent.`, fehler: { [e * 10 + c]: '1 € = 10 ct gedacht' } }; }
       const preis = r.zahl(21, 95) * 5, schein = preis < 500 ? 500 : 1000;
-      return { text: `Ein Buch kostet ${zf(preis / 100)} €. Ben bezahlt mit einem ${schein / 100}-Euro-Schein. Wie viel Rückgeld bekommt er in Cent?`, art: 'zahl', antwort: schein - preis, pruef: { ausdruck: `${schein}-${preis}` }, hinweis: 'Ergänze den Preis bis zum vollen Euro und dann bis zum Schein.', erklaerung: `${schein} ct − ${preis} ct = ${schein - preis} ct.` };
+      return { text: `Ein Buch kostet ${(preis / 100).toFixed(2).replace('.', ',')} €. Ben bezahlt mit einem ${schein / 100}-Euro-Schein. Wie viel Rückgeld bekommt er in Cent?`, art: 'zahl', antwort: schein - preis, pruef: { ausdruck: `${schein}-${preis}` }, hinweis: 'Ergänze den Preis bis zum vollen Euro und dann bis zum Schein.', erklaerung: `${schein} ct − ${preis} ct = ${schein - preis} ct.` };
     },
   },
   {
@@ -152,7 +152,7 @@ export const SACH = [
       const v = r.zahl(4, 24) * 5, t = r.zahl(2, 6);
       if (st.art === 'v') return { text: `Ein Zug fährt in ${t} Stunden ${v * t} km. Wie viele km fährt er in einer Stunde?`, art: 'zahl', antwort: v, pruef: { ausdruck: `${v * t}/${t}` }, hinweis: 'Teile die Strecke durch die Zeit.', erklaerung: `${v * t} km : ${t} h = ${v} km pro Stunde.` };
       if (st.art === 't') return { text: `Ein Auto fährt ${v} km pro Stunde. Wie viele Stunden braucht es für ${v * t} km?`, art: 'zahl', antwort: t, pruef: { ausdruck: `${v * t}/${v}` }, hinweis: 'Wie oft passt die Strecke einer Stunde in die ganze Strecke?', erklaerung: `${v * t} : ${v} = ${t} Stunden.` };
-      const vv = r.waehle([30, 60, 90, 120]), km = vv / 60 * r.zahl(2, 9) * 10; return { text: `Ein Radfahrer fährt ${vv / 2} km pro Stunde. Wie viele Minuten braucht er für ${zf(km / 2)} km?`, art: 'zahl', antwort: km / 2 / (vv / 2) * 60, pruef: { ausdruck: `${km / 2}/${vv / 2}*60` }, hinweis: 'Wie viele Kilometer schafft er in einer Minute?', erklaerung: `${zf(km / 2)} km : ${vv / 2} km/h · 60 = ${km / 2 / (vv / 2) * 60} Minuten.` };
+      const vv = r.waehle([30, 60, 90, 120]), km = vv / 60 * r.zahl(2, 9) * 10; return { text: `${vv / 2 <= 15 ? 'Ein Radfahrer' : vv / 2 <= 30 ? 'Ein Bus' : 'Ein Zug'} fährt ${vv / 2} km pro Stunde. Wie viele Minuten braucht er für ${zf(km / 2)} km?`, art: 'zahl', antwort: km / 2 / (vv / 2) * 60, pruef: { ausdruck: `${km / 2}/${vv / 2}*60` }, hinweis: 'Wie viele Kilometer schafft er in einer Minute?', erklaerung: `${zf(km / 2)} km : ${vv / 2} km/h · 60 = ${km / 2 / (vv / 2) * 60} Minuten.` };
     },
   },
   {

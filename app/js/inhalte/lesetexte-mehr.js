@@ -1,4 +1,4 @@
-// Längere Lesetexte für Klasse 5–9 (LS 50–90): Erzählungen (ausgedacht) und Sachtexte (mit Quelle).
+// Längere Lesetexte für Klasse 5–10+ (LS 50–108): Erzählungen (ausgedacht) und Sachtexte (mit Quelle).
 // Fragen: wörtlich → schlussfolgern → Absicht/Aufbau → kritisch bewerten.
 export const TEXTE_MEHR = [
   {
@@ -59,6 +59,67 @@ export const TEXTE_MEHR = [
       { ls: 64, f: 'Wann ist Vollmond?', r: 'wenn die Erde zwischen Sonne und Mond steht', a: ['wenn der Mond zwischen Erde und Sonne steht', 'jeden Sonntag', 'wenn der Erdschatten auf den Mond fällt'] },
       { ls: 76, f: 'Welche falsche Vorstellung räumt der letzte Satz aus?', r: 'dass die Mondphasen durch den Erdschatten entstehen', a: ['dass der Mond um die Erde kreist', 'dass die Sonne den Mond beleuchtet', 'dass es Vollmond gibt'] },
       { ls: 86, f: 'Wie lange dauert es ungefähr von einem Vollmond zum nächsten?', r: 'etwa einen Monat', a: ['etwa eine Woche', 'etwa ein Jahr', 'einen Tag'] },
+    ],
+  },
+  // ---- 1.17.0: Klasse 9–10+ (LS 85–108): unzuverlässiger Erzähler, Korrelation/Ursache, Argumente prüfen, Symbolik, Übertragen ----
+  {
+    id: 'turnier', titel: 'Das Schachturnier',
+    t: 'Ich will gleich sagen, dass ich an diesem Tag nicht in Form war. Das Turnier fand in einer Turnhalle statt, in der es nach Bohnerwachs roch, und mein erster Gegner war ein Junge mit Zahnspange, der vor jedem Zug so lange auf das Brett starrte, dass ich ganz nervös wurde. Ich verlor, aber nur, weil er so lange nachdachte. In der zweiten Runde saß mir ein Mädchen gegenüber, das höchstens acht war. Ich verlor wieder, diesmal wegen des Lärms aus der Cafeteria. Meine Trainerin meinte hinterher, ich hätte in beiden Partien meine Dame schon vor dem zehnten Zug verschenkt. Das sehe ich anders. Jeder, der Schach wirklich versteht, weiß, dass man manchmal etwas opfern muss. Nächstes Jahr trete ich wieder an. Dann allerdings in einer Halle ohne Cafeteria.',
+    fragen: [
+      { ls: 86, f: 'Wie viele Partien gewinnt der Erzähler?', r: 'keine', a: ['eine', 'zwei', 'alle'] },
+      { ls: 94, f: 'Welche Erklärung für die Niederlagen gibt die Trainerin?', r: 'Er hat in beiden Partien früh seine Dame verloren.', a: ['Sein Gegner hat zu lange nachgedacht.', 'In der Halle war es viel zu laut.', 'Er war an diesem Tag krank.'] },
+      { ls: 101, f: 'Wie sollte man die Erklärungen des Erzählers am ehesten einschätzen?', r: 'Er sucht die Schuld bei anderen und übergeht eigene Fehler.', a: ['Er beschreibt die Partien sachlich und genau.', 'Er gibt offen zu, dass seine Gegner besser waren.', 'Er lobt vor allem seine Trainerin.'] },
+      { ls: 108, f: 'Was zeigt der letzte Satz besonders deutlich?', r: 'Der Erzähler hat aus dem Turnier nichts gelernt.', a: ['Der Erzähler will nächstes Jahr mehr trainieren.', 'Die Cafeteria war der wahre Grund für alles.', 'Der Erzähler hört mit dem Schach auf.'] },
+    ],
+  },
+  {
+    id: 'schokolade', titel: 'Macht Schokolade klug?', sach: true, quelle: 'F. H. Messerli, New England Journal of Medicine 367 (2012) 1562–1564 (nejm.org)',
+    t: 'Im Jahr 2012 veröffentlichte der Arzt Franz Messerli in einer bekannten medizinischen Fachzeitschrift eine ungewöhnliche Auswertung. Er verglich für mehrere Länder, wie viel Schokolade die Menschen dort im Durchschnitt essen und wie viele Nobelpreisträger es pro Einwohner gibt. Das Ergebnis: Je mehr Schokolade in einem Land gegessen wurde, desto mehr Nobelpreise gab es dort. Die Schweiz lag bei beidem weit vorn. Manche Zeitungen machten daraus Schlagzeilen wie „Schokolade macht klug!“. Doch wenn zwei Dinge gemeinsam steigen, muss das eine nicht die Ursache des anderen sein. Man nennt so einen Zusammenhang eine Korrelation. Reiche Länder können sich zum Beispiel mehr Schokolade leisten – und zugleich mehr Geld für Universitäten und Forschung ausgeben.',
+    fragen: [
+      { ls: 86, f: 'Welche zwei Dinge verglich Messerli?', r: 'Schokoladenverbrauch und Nobelpreise pro Einwohner', a: ['Schokoladenpreise und Schulnoten', 'die Größe der Länder und ihr Wetter', 'Zeitungsartikel und Nobelpreise'] },
+      { ls: 93, f: 'Was ist mit „Korrelation“ gemeint?', r: 'dass zwei Dinge gemeinsam zu- oder abnehmen', a: ['dass eine Sache die andere sicher verursacht', 'dass eine Schlagzeile übertrieben ist', 'dass ein Land besonders reich ist'] },
+      { ls: 100, f: 'Warum ist die Schlagzeile „Schokolade macht klug!“ nicht belegt?', r: 'Ein Zusammenhang zeigt noch nicht, was die Ursache ist.', a: ['In der Schweiz isst kaum jemand Schokolade.', 'Messerli hat sich bei den Zahlen verrechnet.', 'Es gibt nur sehr wenige Nobelpreise.'] },
+      { ls: 107, f: 'Welche Untersuchung könnte am ehesten klären, ob Schokolade wirklich klüger macht?', r: 'Zwei ähnliche Gruppen vergleichen, von denen nur eine regelmäßig Schokolade isst.', a: ['Noch mehr Länder nach Schokolade und Nobelpreisen vergleichen.', 'Nobelpreisträger fragen, ob sie gern Schokolade essen.', 'Die Schlagzeile in noch mehr Zeitungen drucken.'] },
+    ],
+  },
+  {
+    id: 'handy', titel: 'Ein Kommentar aus der Schülerzeitung',
+    t: 'Seit diesem Schuljahr sind Handys in den Pausen verboten. Die Schulleitung begründet das damit, dass wir uns wieder mehr bewegen und miteinander reden sollen. Ich halte das Verbot für falsch. Erstens lernen wir so nie, selbst vernünftig mit dem Handy umzugehen – das müssen wir aber spätestens nach der Schule können. Zweitens nutzen viele das Handy, um kurz ihre Eltern zu erreichen. Natürlich stimmt es, dass manche in der Pause nur noch auf den Bildschirm starren. Aber deshalb gleich alle zu bestrafen, ist ungefähr so, als würde man das Fußballspielen verbieten, weil sich einmal jemand das Knie aufgeschlagen hat. Mein Cousin geht auf eine Schule ohne Verbot, und dort ist alles bestens. Besser wäre es, gemeinsam Regeln aufzustellen.',
+    fragen: [
+      { ls: 87, f: 'Welche Meinung vertritt der Verfasser?', r: 'Das Handyverbot in den Pausen ist falsch.', a: ['Handys sollten auch im Unterricht verboten sein.', 'Die Schulleitung hat in allem recht.', 'Fußball sollte in der Pause verboten werden.'] },
+      { ls: 94, f: 'Mit welchem Satz greift der Verfasser ein Gegenargument auf?', r: '„Natürlich stimmt es, dass manche in der Pause nur noch auf den Bildschirm starren.“', a: ['„Ich halte das Verbot für falsch.“', '„Besser wäre es, gemeinsam Regeln aufzustellen.“', '„Seit diesem Schuljahr sind Handys in den Pausen verboten.“'] },
+      { ls: 101, f: 'Welches Argument ist am schwächsten, weil es nur auf einem Einzelfall beruht?', r: 'An der Schule des Cousins geht es ohne Verbot gut.', a: ['Man muss lernen, selbst vernünftig mit dem Handy umzugehen.', 'Viele erreichen über das Handy ihre Eltern.', 'Gemeinsame Regeln wären besser als ein Verbot.'] },
+      { ls: 108, f: 'Wozu dient der Vergleich mit dem Fußballspielen?', r: 'Er soll zeigen, dass ein Verbot für alle wegen weniger Probleme übertrieben ist.', a: ['Er soll zeigen, dass Fußball in der Pause gefährlich ist.', 'Er zeigt, dass der Verfasser lieber Fußball spielt.', 'Er soll erklären, warum die Schulleitung recht hat.'] },
+    ],
+  },
+  {
+    id: 'buchdruck', titel: 'Die Erfindung des Buchdrucks', sach: true, quelle: 'Gutenberg-Museum Mainz (gutenberg-museum.de)',
+    t: 'Bevor Johannes Gutenberg um 1450 in Mainz den Buchdruck mit beweglichen Metallbuchstaben entwickelte, wurden Bücher meist von Hand abgeschrieben. Ein einziges dickes Buch zu kopieren, konnte Monate dauern, und jede Abschrift brachte neue Fehler mit sich. Gutenbergs Idee war, jeden Buchstaben einzeln zu gießen. Diese Lettern ließen sich zu Zeilen und Seiten zusammensetzen, drucken und danach für eine neue Seite wiederverwenden. Von seiner berühmten Bibel stellte er so etwa 180 Exemplare her – alle mit genau demselben Text. In den folgenden Jahrzehnten entstanden in vielen Städten Europas Druckereien. Bücher und Flugblätter wurden billiger, und neue Gedanken verbreiteten sich schneller als je zuvor. Manche Fachleute zählen den Buchdruck deshalb zu den folgenreichsten Erfindungen der Geschichte.',
+    fragen: [
+      { ls: 86, f: 'Wie wurden Bücher vor Gutenberg meist hergestellt?', r: 'Sie wurden von Hand abgeschrieben.', a: ['Sie wurden mit Maschinen getippt.', 'Sie wurden aus fernen Ländern gekauft.', 'Sie wurden in Mainz gedruckt.'] },
+      { ls: 93, f: 'Was war das Besondere an Gutenbergs Lettern?', r: 'Man konnte sie neu zusammensetzen und wiederverwenden.', a: ['Sie waren aus Papier und deshalb leicht.', 'Jede Seite wurde als ein Stück gegossen.', 'Sie druckten viele Farben gleichzeitig.'] },
+      { ls: 100, f: 'Welchen Vorteil des Druckens nennt der Text nur indirekt?', r: 'Gedruckte Exemplare enthalten keine neuen Abschreibfehler.', a: ['Gedruckte Bücher hielten länger als abgeschriebene.', 'Für das Drucken brauchte man kein Papier.', 'Drucker konnten auch Bilder malen.'] },
+      { ls: 107, f: 'Warum nennt der Text den Buchdruck „folgenreich“ und nicht nur „praktisch“?', r: 'Weil er veränderte, wie schnell sich Wissen und Ideen verbreiteten.', a: ['Weil Gutenberg damit sehr reich und berühmt wurde.', 'Weil vorher noch niemand ein Buch besessen hatte.', 'Weil bald in jedem Dorf eine Druckerei stand.'] },
+    ],
+  },
+  {
+    id: 'apfelbaum', titel: 'Der Apfelbaum',
+    t: 'Zwischen den Gärten der Familien Brandt und Okafor stand ein alter Apfelbaum genau auf der Grenze. Jahrelang stritten die Nachbarn darüber, wem die Äpfel gehörten. Herr Brandt zählte die Früchte auf seiner Seite, Frau Okafor schrieb Briefe an die Gemeinde. Im dritten Sommer zog ein Sturm über das Dorf und brach den größten Ast ab. Er fiel quer über den Zaun und drückte ihn platt. Am nächsten Morgen standen beide mit einer Säge vor dem Ast und schwiegen. Dann begann Herr Brandt zu sägen, und Frau Okafor hielt das andere Ende. Als sie fertig waren, lagen zwei ordentliche Holzstapel da – und dazwischen keine Grenze mehr, nur noch Gras. Den Zaun bauten sie im Herbst nicht wieder auf. Im nächsten Jahr pflückten ihre Kinder die Äpfel gemeinsam, ohne zu zählen.',
+    fragen: [
+      { ls: 85, f: 'Worüber stritten die Nachbarn?', r: 'wem die Äpfel des Baumes gehörten', a: ['wer den Zaun bezahlen sollte', 'wer den Rasen mähen musste', 'wessen Kinder lauter waren'] },
+      { ls: 92, f: 'Was bringt die Wende in der Geschichte?', r: 'Ein Sturm bricht einen Ast ab und drückt den Zaun platt.', a: ['Die Gemeinde beantwortet Frau Okafors Briefe.', 'Herr Brandt zieht in ein anderes Dorf.', 'Die Kinder fällen heimlich den Baum.'] },
+      { ls: 100, f: 'Wofür steht der Zaun in dieser Geschichte vor allem?', r: 'für die Trennung und das Misstrauen zwischen den Nachbarn', a: ['für den Reichtum der Familie Brandt', 'für die Gefahr durch Stürme', 'für die viele Arbeit im Garten'] },
+      { ls: 107, f: 'Was drückt „ohne zu zählen“ am Ende aus?', r: 'Es geht nicht mehr um Besitz, sondern ums Teilen.', a: ['Die Kinder können noch nicht zählen.', 'In diesem Jahr gab es nur wenige Äpfel.', 'Herr Brandt zählt die Äpfel jetzt heimlich.'] },
+    ],
+  },
+  {
+    id: 'himmel', titel: 'Warum ist der Himmel blau?', sach: true, quelle: 'NASA Space Place, „Why Is the Sky Blue?“ (spaceplace.nasa.gov)',
+    t: 'Das Sonnenlicht sieht weiß aus, enthält aber alle Farben des Regenbogens. Wenn es in die Lufthülle der Erde eintritt, trifft es auf winzige Gasteilchen. Diese lenken das Licht in alle Richtungen ab – man sagt, sie streuen es. Blaues Licht wird dabei viel stärker gestreut als rotes. Deshalb kommt aus allen Richtungen des Himmels blaues Licht in unsere Augen, und der Himmel erscheint blau. Am Abend steht die Sonne tief. Ihr Licht muss nun einen viel längeren Weg durch die Luft zurücklegen. Unterwegs wird der größte Teil des blauen Lichts zur Seite gestreut, bevor es uns erreicht. Übrig bleiben vor allem rote und orange Anteile – der Himmel um die Sonne leuchtet rot. Auf dem Mond, der keine Lufthülle hat, ist der Himmel dagegen auch am Tag schwarz.',
+    fragen: [
+      { ls: 86, f: 'Welches Licht wird in der Luft am stärksten gestreut?', r: 'blaues Licht', a: ['rotes Licht', 'oranges Licht', 'alle Farben gleich stark'] },
+      { ls: 93, f: 'Warum leuchtet der Himmel am Abend um die Sonne rot?', r: 'Das Licht hat einen längeren Weg, und das Blau wird vorher weggestreut.', a: ['Die Sonne wird abends kälter und deshalb rot.', 'Abends färben die Wolken das Sonnenlicht rot.', 'Abends streut die Luft rotes Licht am stärksten.'] },
+      { ls: 101, f: 'Welche Beobachtung stützt die Erklärung des Textes am besten?', r: 'Auf dem Mond ohne Lufthülle ist der Himmel schwarz.', a: ['Sonnenlicht sieht weiß aus.', 'Ein Regenbogen hat viele Farben.', 'Am Abend steht die Sonne tief.'] },
+      { ls: 108, f: 'Auf einem Planeten streuen die Teilchen der Lufthülle rotes Licht stärker als blaues. Welche Farbe hätte sein Himmel am Tag wahrscheinlich?', r: 'eher rötlich', a: ['eher bläulich', 'schwarz', 'weiß wie Schnee'] },
     ],
   },
 ];
