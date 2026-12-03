@@ -94,6 +94,7 @@ for (const [ki, K] of KINDER.entries()) {
       if (heftPassend(app, auf, K.kind, z)) {
         // Heft-Pause: 7 Min. am Papier, darf nicht in Sitzungszeit, Tempo, Rateerkennung oder Müdigkeit eingehen
         heftZahl++;
+        { const A = auf.a.item.a || {}; if (A.bild || A.tabelle || A.textBild || A.liste) F('Heft-Aufgabe braucht ein Bild/eine Tabelle: ' + auf.a.item.id); }
         if (app.vorhersage(auf.a) < 0.75) F('Heft-Aufgabe mit P < 0,75');
         const zeit0 = z.zeit, antw0 = z.antw.length;
         const o = verbucheAntwort(app, z, auf, { ...r, t: 420, heft: true }, K.kind);

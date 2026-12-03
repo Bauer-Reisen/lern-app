@@ -36,6 +36,7 @@ export function zeigeTour(fertig) {
 
 // Neuigkeiten je Version (neueste oben)
 export const NEWS = [
+  { version: '1.16.1', punkte: ['Ins Heft kommen nur noch Aufgaben, die man ohne Bild lösen kann (vorher konnte z. B. „Wie viele Punkte siehst du?“ ohne die Punkte erscheinen).'] },
   { version: '1.16.0', punkte: ['Grundaufgaben (z. B. 7 · 8) zeigen jetzt deutlich „⚡ Blitzrunde“ – nur dort zählt das Tempo, und das Kind weiß es.', 'Wer bei einer Grundaufgabe sehr lange braucht (z. B. abgelenkt oder kurz weg), wird dafür nicht mehr als langsam gewertet – die Antwort zählt einfach nicht fürs Tempo.', 'Alle anderen Aufgaben werden wie bisher nur nach richtig oder falsch bewertet, die Zeit senkt dort nie das Niveau.'] },
   { version: '1.15.0', punkte: ['Übungen passen jetzt besser zum Ergebnis der Expedition: Stoff weit unter dem Niveau des Kindes (z. B. 2 + 1 für eine starke Viertklässlerin) wird nicht mehr abgefragt. Zum Aufwärmen kommen nur noch die schwersten Grundaufgaben.', 'Der Heft-Rückblick („Blättert zusammen im Heft“) kommt erst, wenn wirklich mindestens 3 Einträge im Heft stehen.'] },
   { version: '1.14.0', punkte: ['Elternbereich → Profil: Während der Expedition gibt es jetzt einen vorläufigen Zwischenstand je Bereich – mit ehrlicher Einschätzung, wie sicher er schon ist.'] },

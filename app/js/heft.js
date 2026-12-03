@@ -14,6 +14,9 @@ export function heftPassend(app, auftrag, kind, zust) {
   const sk = a.item.skala, art = a.item.a && a.item.a.art;
   if (kind === 'sternwarte' ? sk !== 'SA' : !(sk === 'RE' || sk === 'SA')) return false;
   if (art === 'wahl' || (a.item.a && a.item.a.fehlt)) return false;
+  // Die Heft-Seite zeigt nur Text: Aufgaben mit Bild, Tabelle, Liste oder Textbild sind dort nicht lösbar
+  const A = a.item.a || {};
+  if (A.bild || A.tabelle || A.textBild || A.liste) return false;
   return app.vorhersage(a) >= 0.75;
 }
 // Neutrale Zeit für Heft-Antworten: gilt nie als geraten und nie als langsam (keine Zeitwertung).
