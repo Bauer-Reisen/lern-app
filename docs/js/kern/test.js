@@ -374,10 +374,12 @@ export class Einstiegstest {
     if (a.rolle === 'tipp') { this.tippZeiten.push(r.t); if (this.tippZeiten.length === 5) this.G = median(this.tippZeiten); return {}; }
     if (a.rolle === 'ga') {
       const thr = (this.G || 1) + (this.kind === 'insel' ? 2.0 : 1.5);
-      const z = r.x && r.t <= thr ? 1 : 0;
       const k = a.item.knoten;
-      (this.ga.ergebnis[k] = this.ga.ergebnis[k] || []).push(z);
       this.benutzt.add(a.item.id);
+      // Richtig, aber sehr lange (> 3 × Grenze): vermutlich abgelenkt – zählt weder als schnell noch als langsam
+      if (r.x && r.t > 3 * thr) return {};
+      const z = r.x && r.t <= thr ? 1 : 0;
+      (this.ga.ergebnis[k] = this.ga.ergebnis[k] || []).push(z);
       return {};
     }
     this.benutzt.add(a.item.id);

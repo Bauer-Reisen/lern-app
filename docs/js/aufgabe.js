@@ -40,6 +40,8 @@ export function zeigeAufgabe(ziel, auf, opt) {
   const rueck = h('div');
   const bereich = h('div');
 
+  // Grundaufgaben: nur hier zählt das Tempo – das Kind soll das wissen (sonst wird Ablenkung als Schwäche gewertet)
+  if (auf.skala === 'GA') inhalt.appendChild(h('div', { class: 'blitz' }, '⚡ Blitzrunde: so schnell du kannst! Nur hier zählt das Tempo.'));
   // Text
   if (istHV) {
     inhalt.appendChild(h('p', { class: 'leise' }, 'Hör gut zu.'));

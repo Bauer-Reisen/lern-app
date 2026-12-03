@@ -571,8 +571,9 @@ export class Alltag {
     node.letzte.push({ x, fam: item.fam, kalt, warm, geraten }); if (node.letzte.length > 5) node.letzte.shift();
     if (node.ersteAntw.length < 5 && !a.transfer) node.ersteAntw.push({ x, p: this.pTyp(node) });
     if (node.tempo && !a.transfer) {
-      const z = x && r.t <= this.G + (this.kind === 'insel' ? 2.0 : 1.5) ? 1 : 0;
-      node.alpha = 0.85 * node.alpha + 0.15 * z;
+      const thr = this.G + (this.kind === 'insel' ? 2.0 : 1.5);
+      // Richtig, aber sehr lange (> 3 × Grenze): vermutlich abgelenkt – Tempo-Wert bleibt unverändert
+      if (!(x && r.t > 3 * thr)) node.alpha = 0.85 * node.alpha + 0.15 * (x && r.t <= thr ? 1 : 0);
     }
 
     // Statuslogik

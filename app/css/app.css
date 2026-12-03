@@ -87,6 +87,7 @@ label { display: block; margin: 8px 0 4px; }
 .rueck.loesung { background: #eef3ff; color: #1b2f5c; }
 .vorlesen { min-height: 44px; min-width: 44px; padding: 4px 10px; background: transparent; border: 2px solid var(--rand); color: inherit; border-radius: 12px; font-size: 1.1em; }
 .vorlese-paar { display: inline-flex; gap: 8px; }
+.blitz { background: #fff3c4; color: #6b4e00; border-radius: 10px; padding: 6px 12px; font-weight: 600; margin-bottom: 10px; text-align: center; }
 .unten { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 14px; }
 
 /* Balkenmodell */
