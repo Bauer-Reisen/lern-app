@@ -3,6 +3,8 @@
 // Varianten: H1 (Sieger), H2 (reine Mastery), H3 (H1 ohne Kaltabruf), H4 (Elo ohne Hysterese).
 
 import { sig, logit, pKorrekt, bFuerZiel, erzeugeGitter, logPrior, addiereAntwort, eap, istGeraten } from './modell.js';
+import { thetaZuLs } from './skala.js';
+import { GA_KNOTEN } from '../inhalte/grund.js';
 const GITTER_KT = erzeugeGitter(-4.0, 9.0, 0.05);
 
 export const H1 = {
@@ -82,7 +84,29 @@ export class Alltag {
         else { k.status = 'sicher'; k.rung = Math.min(2, this._leiter().length - 1); k.lastAbruf = 0; }
       }
     }
+    this.niveauAnpassen(0);
     this._freigeben(0, true);
+  }
+
+  // Stoff WEIT unter dem gemessenen Niveau gilt als gekonnt: keine Einzel-Nachprüfung, keine Wiederholung.
+  // Vorher bekam ein Kind mit Niveau Klasse 6 in der 4. Klasse „2 + 1" und „Welche Zahl kommt nach 16?",
+  // weil Grundaufgaben nur bei Blitz-Tempo zählten und jedes leichte Thema einzeln nachgeprüft wurde.
+  _weitUnten(k) {
+    if (k.tempo) { const g = GA_KNOTEN[k.k], M = this.bereiche.M; return !!g && !!M && g.ls <= thetaZuLs(M.theta, 'M') - 20; }
+    const B = this.bereiche[k.bereich];
+    return !!B && sig(B.theta - B.seTest - k.btyp) >= 0.97;
+  }
+  niveauAnpassen(tag) {
+    let n = 0;
+    const rueck = new Set(this.ereignisse.filter(e => e.grund === 'rueck').map(e => e.knoten));
+    for (const k of this.knoten) {
+      if (SICHER.has(k.status) || rueck.has(k.id) || !this._weitUnten(k)) continue;
+      k.kaltPruef = null; k.sprungBest = null;
+      this._status(k, 'sicher', tag, 'niveau');
+      k.rung = this._leiter().length - 1; k.lastAbruf = null;
+      n++;
+    }
+    return n;
   }
 
   _leiter() { return this.cfg.leiter[this.kind]; }
@@ -323,7 +347,7 @@ export class Alltag {
     const ga = this.knoten.filter(n => n.tempo);
     let kand = ga.filter(n => n.status === 'arbeit' && n.alpha < 0.8);
     if (!kand.length) kand = ga.filter(n => n.status === 'arbeit');
-    if (!kand.length) kand = ga.filter(n => SICHER.has(n.status) || n.status === 'vorlaeufig');
+    if (!kand.length) kand = ga.filter(n => SICHER.has(n.status) || n.status === 'vorlaeufig').slice(-2); // alles gekonnt: nur die schwersten Stufen zum Aufwärmen
     if (!kand.length) return null;
     S.gaRR = (S.gaRR || 0) + 1;
     const node = kand[S.gaRR % kand.length];
@@ -466,7 +490,7 @@ export class Alltag {
     if (!nodes.length) return null;
     nodes.sort((a, b) => a.k - b.k);
     const gesichert = nodes.filter(n => SICHER.has(n.status));
-    const node = leicht ? (gesichert.find(n => n.status === 'gefestigt') || gesichert[0] || nodes[0]) : (nodes.find(n => n.status === 'arbeit') || nodes[nodes.length - 1]);
+    const node = leicht ? (gesichert[gesichert.length - 1] || nodes[0]) : (nodes.find(n => n.status === 'arbeit') || nodes[nodes.length - 1]);
     const it = this._itemAusKnoten(node, p, S.gesperrt);
     return it ? { item: it, node, teil: 'schluss', p } : null;
   }

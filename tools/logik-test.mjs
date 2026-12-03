@@ -176,5 +176,15 @@ if (spanneText(18, 5) !== 'zwischen vor Klasse 1 und Klasse 1, Ende') F('Spanne 
     if (migriere(JSON.parse(JSON.stringify(Z1))).kinder.insel.klasseSeit !== 2026) F('Migration nicht wiederholbar');
   }
 }
+// 1.15.0: Starkes Sternwarte-Kind mit langsamem Tippen bekommt keine Erstklass-Aufgaben (Grundaufgaben/Nachprüfung)
+{
+  const rngS = erzeugeRng(7); const thS = { RE: lsZuTheta(65, 'M'), SA: lsZuTheta(62, 'M'), LV: lsZuTheta(60, 'L'), HV: lsZuTheta(60, 'L'), GA: lsZuTheta(30, 'M') };
+  const Ts = neuerTest('sternwarte', B, rngS.u, new Date(Date.UTC(2026, 11, 1))); let tg = 0;
+  while (!Ts.fertig() && tg < 14) { if (!Ts.tagBeginnen()) break; tg++; for (;;) { const a = Ts.naechste(); if (!a) break; if (a.rolle === 'tipp') { Ts.antwort(a, { t: 1.2 }); continue; } const x = ['KN', 'GE', 'RS', 'EN', 'WW'].includes(a.item.skala) ? 1 : (rngS.u() < pKorrekt(thS[a.item.skala] - a.item.b, 0, a.item.c) ? 1 : 0); const o = Ts.antwort(a, { x, t: a.item.skala === 'GA' ? 5 : a.item.t0Stern, wn: false }); if (o && o.pause) Ts.pauseEntscheid(true); } }
+  Ts.beenden();
+  const appS = neuerAlltag('sternwarte', B, Ts.ergebnis(), rngS.u); appS.tagBeginnen(1);
+  const zS = neueSitzung('sternwarte', 3, 1, appS);
+  for (let i = 0; i < 12; i++) { const a = naechsterAuftrag(appS, zS); if (!a) break; if (a.beispiel) continue; if ((a.a.teil === 'grund' && a.a.node.k < 6) || (a.a.teil === 'abruf' && a.a.node.k < 4)) F('Starkes Kind bekommt viel zu leichte Aufgabe: ' + a.a.item.id); verbucheAntwort(appS, zS, a, { x: 1, t: 5 }, 'sternwarte'); }
+}
 console.log(fehler ? `\n${fehler} Fehler` : '\nAlle Logik-Tests bestanden.');
 process.exit(fehler ? 1 : 0);

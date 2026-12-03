@@ -1,2 +1,2 @@
 // Wird von tools/bauen.mjs geschrieben.
-export const BAU = 'daca89de2b';
+export const BAU = 'e7d4f0fc22';

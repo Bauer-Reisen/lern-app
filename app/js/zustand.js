@@ -6,7 +6,7 @@ import { Alltag } from './kern/hochstufung.js';
 import { neuerTest, neuerAlltag, T_APP, H_APP } from './ablauf.js';
 import { neuesHeft } from './heft.js';
 
-export const APP_VERSION = '1.14.0';
+export const APP_VERSION = '1.15.0';
 export const KINDER = ['insel', 'sternwarte'];
 // Zwei neutrale Profile: „insel“ (jüngeres Kind: große Knöpfe, alles wird vorgelesen) und „sternwarte“ (älteres Kind).
 // Die Namen trägt ein Elternteil bei der Einrichtung auf dem Gerät ein – sie stehen nie im Code.
@@ -84,7 +84,11 @@ export function sichereTest(k) { if (live[k].test) Z.kinder[k].test = zuJson(liv
 export function holeAlltag(k) {
   const K = Z.kinder[k];
   if (live[k].alltag) return live[k].alltag;
-  if (K.alltag) { const { wert } = ausJson(K.alltag, holeBank()); live[k].alltag = belebe(Alltag, wert, holeBank(), H_APP, rngU); }
+  if (K.alltag) {
+    const { wert } = ausJson(K.alltag, holeBank()); live[k].alltag = belebe(Alltag, wert, holeBank(), H_APP, rngU);
+    // 1.15.0: einmalig Stoff weit unter dem Niveau als gekonnt markieren (gilt für Neue schon beim Start)
+    if (!K.niveauFix) { const A = live[k].alltag, t = A.letzterUebungstag || 0; if (A.niveauAnpassen(t)) A._freigeben(t); K.niveauFix = 1; sichereAlltag(k); }
+  }
   else { const { wert } = ausJson(K.testErg, holeBank()); live[k].alltag = neuerAlltag(k, holeBank(), wert, rngU); K.alltagStart = heute(); }
   return live[k].alltag;
 }

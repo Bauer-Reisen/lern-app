@@ -36,6 +36,7 @@ export function zeigeTour(fertig) {
 
 // Neuigkeiten je Version (neueste oben)
 export const NEWS = [
+  { version: '1.15.0', punkte: ['Übungen passen jetzt besser zum Ergebnis der Expedition: Stoff weit unter dem Niveau des Kindes (z. B. 2 + 1 für eine starke Viertklässlerin) wird nicht mehr abgefragt. Zum Aufwärmen kommen nur noch die schwersten Grundaufgaben.', 'Der Heft-Rückblick („Blättert zusammen im Heft“) kommt erst, wenn wirklich mindestens 3 Einträge im Heft stehen.'] },
   { version: '1.14.0', punkte: ['Elternbereich → Profil: Während der Expedition gibt es jetzt einen vorläufigen Zwischenstand je Bereich – mit ehrlicher Einschätzung, wie sicher er schon ist.'] },
   { version: '1.13.0', punkte: ['Elternbereich → Einstellungen: Während der Expedition kannst du „Heute ein Extra-Stück der Expedition erlauben“ – auch an Ruhetagen. So ist die Expedition schneller geschafft.'] },
   { version: '1.12.0', punkte: ['Zwei Lautsprecher: 🔊 liest normal vor, 🐢 liest langsam vor.'] },

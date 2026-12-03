@@ -290,7 +290,7 @@ const istRechnung = (s) => /\d/.test(s) && /^[\d\s+−–·×:=?□().,]+$/.test
 function heftAufgabe(k, kopf, auf, weiter) {
   const text = [auf.text, auf.frage].filter(Boolean).join(' ');
   const auftrag = k === 'sternwarte' ? 'Zeichne das Balkenmodell und den Rechenweg ins Sternenbuch – eine schnelle Skizze reicht, wie ein Notizzettel.' : istRechnung(auf.frage || auf.text || '') ? 'Schreib die Rechnung ins Inselbuch.' : 'Schreib die Antwort ins Inselbuch.';
-  papierPause(k, [h('div', { class: 'karte' }, h('p', null, auf.text || ''), auf.frage ? h('p', { class: 'frage' }, auf.frage) : null), h('p', null, h('strong', null, auftrag)), h('h2', { class: 'mitte' }, 'Ich schreibe ins Heft …'), figurWartet(k)], [['Fertig', weiter]]);
+  papierPause(k, [h('div', { class: 'karte' }, h('p', null, auf.text || ''), auf.frage ? h('p', { class: 'frage' }, auf.frage) : null), h('p', null, h('strong', null, auftrag)), h('h2', { class: 'mitte' }, 'Ich schreibe ins Heft …'), figurWartet(k)], [['Fertig', () => { const K = z().kinder[k]; K.heft.eintraege = (K.heft.eintraege || 0) + 1; sichere(); weiter(); }]]);
   if (k === 'insel') sprich(text + ' ' + auftrag + ' Tippe auf Fertig, wenn du fertig bist.');
 }
 // Merk-Sache des Tages merken (nur richtige Aufgaben)
@@ -306,7 +306,7 @@ function merkSeite(k) {
   let merk;
   if (k === 'sternwarte') merk = { art: 'regel', text: S.thema || 'Was du heute gerechnet hast' };
   else merk = S.merkR || S.schreibWort || schreibAuftrag(holeAlltag(k));
-  const fertig = (ok) => { S.merkFertig = true; if (ok) K.heft.merk = { datum: heute(), ...merk }; sichere(); sitzungEnde(k); };
+  const fertig = (ok) => { S.merkFertig = true; if (ok) { K.heft.merk = { datum: heute(), ...merk }; K.heft.eintraege = (K.heft.eintraege || 0) + 1; } sichere(); sitzungEnde(k); };
   const anstoss = k === 'sternwarte' ? [h('p', null, 'Merk-Seite: Schreib die Regel von heute in deinen eigenen Worten ins Sternenbuch.'), h('div', { class: 'karte mitte' }, h('strong', null, 'Heute: ' + merk.text))]
     : [h('p', null, heftTexte(merk).anweisung), h('div', { class: 'karte mitte', style: 'font-size:2em' }, heftTexte(merk).zeigen)];
   papierPause(k, [...anstoss, h('h2', { class: 'mitte' }, 'Ich schreibe ins Heft …')], [['Geschrieben', () => fertig(true)], ['Heute nicht', () => fertig(false), 'zweit']], false);
@@ -319,7 +319,8 @@ function vorspann(k) {
   const m = K.heft.merk;
   if (m && !m.abgefragt && m.datum !== heute()) return abrufAusDemKopf(k, m);
   const woche = wochenSchluessel();
-  if (K.heft.rueckblickWoche !== woche && (K.heft.abrufe.length || Object.keys(K.heft.papier).length)) return wochenRueckblick(k, woche);
+  // Rückblick erst, wenn wirklich etwas im Heft steht (mind. 3 Einträge) – nicht schon nach der ersten Runde
+  if (K.heft.rueckblickWoche !== woche && (K.heft.eintraege || 0) >= 3) return wochenRueckblick(k, woche);
   S.vorspannFertig = true; sichere();
   naechsteUebung(k);
 }
