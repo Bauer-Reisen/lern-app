@@ -168,9 +168,7 @@ function profil(k, el) {
       h('p', { class: 'leise' }, 'Die Heft-Bausteine gehen nicht in die Einstufung ein und bringen keine Belohnung.')));
   }
   // Typische Fehler
-  const f = Object.entries(K.fehler).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
-  const V = holeBank().vorlagen;
-  teile.push(h('div', { class: 'karte' }, h('h2', null, 'Typische Fehler'), f.length ? h('ul', null, ...f.map(([vid, x]) => h('li', null, `${(V.get(vid) || {}).titel || vid}: ${x.n}× – ${Object.entries(x.arten).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([a, n]) => `${a} (${n})`).join(', ')}`))) : h('p', { class: 'leise' }, 'Noch keine.')));
+  try { teile.push(fehlerKarte(K)); } catch (e) { teile.push(h('div', { class: 'karte' }, h('h2', null, 'Fehler'), h('p', { class: 'leise' }, 'Die Fehlerliste konnte nicht angezeigt werden (' + e.message + ').'))); }
   // Lautes Lesen
   if (K.wcpm.length) teile.push(h('div', { class: 'karte' }, h('h2', null, 'Lautes Lesen'), h('ul', null, ...K.wcpm.slice(-6).map(m => h('li', null, `${m.datum}: ${m.wcpm} Wörter pro Minute richtig (${m.fehler} Fehler)`)))));
   // Neustart
@@ -180,6 +178,37 @@ function profil(k, el) {
       if (w) { testNeuStarten(k); zeigeEltern(k); }
     }, 'zweit')));
   for (const t of teile) el.appendChild(t);
+}
+
+// ---------- Fehler: Themen mit Übungsstand + die letzten konkreten Aufgaben ----------
+const ZUSATZ_FELD = { knobel: 'Logik und Knobeln', geo: 'Geometrie und Daten', rs: 'Rechtschreibung', en: 'Englisch', ww: 'Wissen und Welt' };
+const STATUS_TEXT = {
+  arbeit: '🔁 wird gerade geübt – kommt häufiger dran', vorlaeufig: '🔎 wird gerade nachgeprüft', sicher: '✅ gilt als sicher – kommt zur Wiederholung',
+  gefestigt: '⭐ gefestigt – kommt nur noch selten', gesperrt: '⏳ kommt später dran',
+};
+function fehlerKarte(K) {
+  const V = holeBank().vorlagen, liste = K.fehlerListe || [];
+  const app = K.alltag ? holeAlltag(KINDER.find(x => z().kinder[x] === K)) : null;
+  const titel = (vid) => (V.get(vid) || {}).titel || ZUSATZ_FELD[String(vid).split('-')[0]] || String(vid);
+  const stand = (vid) => {
+    if (ZUSATZ_FELD[String(vid).split('-')[0]]) return '🎚️ Schwierigkeit passt sich an – nach Fehlern etwas leichter';
+    const e = liste.filter(x => x.vorlage === vid && x.knoten != null).pop();
+    if (!app || !e || !app.knoten[e.knoten]) return '';
+    const n = app.knoten[e.knoten];
+    if (n.status === 'arbeit' && app.ereignisse.some(ev => ev.knoten === n.id && ev.grund === 'rueck')) return '↩️ zurückgestuft – wird wieder geübt';
+    return STATUS_TEXT[n.status] || '';
+  };
+  const themen = Object.entries(K.fehler).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+  const letzte = liste.slice(-20).reverse();
+  return h('div', { class: 'karte' }, h('h2', null, 'Fehler und was die App daraus macht'),
+    h('p', { class: 'leise' }, 'Nach Fehlern sinkt die Einschätzung für diesen Lernblock. Er bleibt dann „in Arbeit“ und kommt häufiger dran. War ein Block schon „sicher“ und gehen an zwei Tagen Aufgaben daneben, wird er zurückgestuft und wieder geübt. In Knobeln, Geometrie, Rechtschreibung, Englisch und Wissen wird die Schwierigkeit nach Fehlern etwas leichter.'),
+    h('h3', null, 'Themen mit den meisten Fehlern'),
+    themen.length ? h('table', { class: 'einfach' }, h('tr', null, h('th', null, 'Thema'), h('th', null, 'Fehler'), h('th', null, 'Stand jetzt')),
+      ...themen.map(([vid, x]) => h('tr', null, h('td', null, titel(vid)), h('td', null, String(x.n)), h('td', null, stand(vid))))) : h('p', { class: 'leise' }, 'Noch keine.'),
+    h('h3', null, 'Die letzten Fehler im Einzelnen'),
+    letzte.length ? h('table', { class: 'einfach' }, h('tr', null, h('th', null, 'Datum'), h('th', null, 'Aufgabe'), h('th', null, 'Antwort'), h('th', null, 'Richtig')),
+      ...letzte.map(x => h('tr', null, h('td', null, x.datum.slice(5).split('-').reverse().join('.') + '.'), h('td', null, h('div', null, x.frage), h('div', { class: 'leise' }, titel(x.vorlage) + (x.transfer ? ' · Sachaufgabe' : ''))), h('td', null, x.kind), h('td', null, x.richtig))))
+      : h('p', { class: 'leise' }, 'Ab jetzt werden die einzelnen Fehler hier gesammelt (die letzten 60).'));
 }
 
 // ---------- Lautes Lesen (WCPM) ----------

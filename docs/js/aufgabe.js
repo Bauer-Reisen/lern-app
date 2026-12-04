@@ -24,7 +24,7 @@ export function zeigeAufgabe(ziel, auf, opt) {
   const kind = opt.kind;
   const istHV = auf.skala === 'HV';
   const sprechText = auf.sprache ? auf.sprech : baueSprechtext(auf); // Englisch: nur der englische Sprechtext, englische Stimme
-  let start = null, versuche = 0, hilfe = 0, ersteRichtig = null, beendet = false, eingabeFehlt = null;
+  let start = null, versuche = 0, hilfe = 0, ersteRichtig = null, beendet = false, eingabeFehlt = null, ersteEingabe = null;
   const angezeigt = Date.now(); let tAnzMerk = null;
   let lauf = 0; // Befund 17: erneutes Vorlesen hält die Zeit an, bis es zu Ende ist
   const nach = (g) => () => { if (g === lauf && start === null) start = Date.now(); };
@@ -137,7 +137,7 @@ export function zeigeAufgabe(ziel, auf, opt) {
     if (e.wn) return fertig({ x: 0, t, wn: true, ersteRichtig: false });
     const richtig = istRichtig(auf, e);
     versuche++;
-    if (ersteRichtig === null) ersteRichtig = richtig;
+    if (ersteRichtig === null) { ersteRichtig = richtig; ersteEingabe = e; }
     if (opt.modus === 'test') return fertig({ x: richtig ? 1 : 0, t, eingabe: e });
     // Übung: Rückmeldung
     if (knopfEl) { for (const b of knopfEl.parentNode.children) b.classList.remove('gewaehlt', 'falsch'); knopfEl.classList.add(richtig ? 'richtig' : 'falsch'); }
@@ -149,7 +149,7 @@ export function zeigeAufgabe(ziel, auf, opt) {
       const lob = liste[Math.floor(Math.random() * liste.length)];
       rueck.appendChild(feier ? h('div', { class: 'rueck gut feier' }, h('div', { class: 'feier-bild' }, kind === 'insel' ? '🎉🌟🎉' : '🚀✨🚀'), lob) : h('div', { class: 'rueck gut' }, lob));
       if (kind === 'insel') sprich(lob);
-      return weiterKnopf({ x: ersteRichtig ? 1 : 0, t, eingabe: e });
+      return weiterKnopf({ x: ersteRichtig ? 1 : 0, t, eingabe: e, ersteEingabe, zweiterVersuch: versuche > 1 });
     }
     if (versuche === 1) {
       const hinw = (e.fehlt && !auf.fehlt) ? 'Hier fehlt nichts – alle nötigen Zahlen stehen da. Schau noch einmal genau.' : (auf.fehlt && !e.fehlt) ? 'Kannst du das wirklich ausrechnen? Prüfe, ob eine Angabe fehlt.' : (auf.hinweis || 'Schau noch einmal genau hin.');
@@ -163,7 +163,7 @@ export function zeigeAufgabe(ziel, auf, opt) {
     rueck.appendChild(h('div', { class: 'rueck loesung' }, h('strong', null, 'Lösung: ' + loesungText(auf)), h('br'), erklaerungText(auf)));
     if (kind === 'insel') sprich('Die Lösung ist ' + loesungText(auf) + '. ' + erklaerungText(auf));
     for (const b of eingabe.querySelectorAll('button, input')) b.disabled = true;
-    weiterKnopf({ x: 0, t, eingabe: e });
+    weiterKnopf({ x: 0, t, eingabe: e, ersteEingabe });
   }
   function weiterKnopf(erg) {
     beendet = true;

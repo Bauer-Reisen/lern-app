@@ -44,6 +44,16 @@ export function darfHeute(k, fuerTest = false) {
   return { ok: true };
 }
 
+// Antwort des Kindes als kurzer Text (für die Fehlerliste im Elternbereich)
+function antwortText(auf, e) {
+  if (!e) return '–';
+  if (e.fehlt) return 'Es fehlt etwas' + (typeof e.fehlt === 'string' && e.fehlt !== 'etwas' ? ': ' + e.fehlt : '');
+  if (e.wahl != null && auf.wahl) return String(auf.wahl[e.wahl]);
+  if (e.felder) return e.felder.join(', ');
+  if (e.z != null || e.n != null) return `${e.z}/${e.n}`;
+  return String(e.text == null ? '–' : e.text).trim() || '–';
+}
+
 // ---------- Startseite des Kindes ----------
 export function zeigeKind(k) {
   welt(k);
@@ -218,6 +228,16 @@ function naechsteUebung(k) {
       if (!r.x && !r.wn) {
         const v = auftrag.a.item.vorlage; const fa = fehlerArt(auf, r.eingabe) || (auf.istTransfer ? 'Transfer: ' + auf.typ : 'falsch');
         K.fehler[v] = K.fehler[v] || { n: 0, arten: {} }; K.fehler[v].n++; K.fehler[v].arten[fa] = (K.fehler[v].arten[fa] || 0) + 1;
+      }
+      // Konkrete Fehler für den Elternbereich (die letzten 60): Aufgabe, Antwort des Kindes, richtige Lösung, Lernblock
+      if (!r.x) {
+        try {
+          const n = auftrag.a.node, frage = String(auf.frage || auf.text || '').replace(/\s+/g, ' ');
+          K.fehlerListe = K.fehlerListe || [];
+          K.fehlerListe.push({ datum: heute(), vorlage: auftrag.a.item.vorlage, skala: auftrag.a.item.skala, frage: frage.length > 110 ? frage.slice(0, 110) + '…' : frage,
+            kind: r.wn ? 'Weiß ich noch nicht' : antwortText(auf, r.ersteEingabe || r.eingabe) + (r.zweiterVersuch ? ' (2. Versuch richtig)' : ''), richtig: loesungText(auf), knoten: n ? n.id : null, transfer: !!auf.istTransfer });
+          if (K.fehlerListe.length > 60) K.fehlerListe.splice(0, K.fehlerListe.length - 60);
+        } catch (e) { /* Anzeige-Extra, darf nie die Runde stören */ }
       }
       if (r.x) merkeTag(k, auf, auftrag.a.item);
       const lange = !heft && r.t > 120;

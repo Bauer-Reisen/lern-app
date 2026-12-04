@@ -36,6 +36,7 @@ export function zeigeTour(fertig) {
 
 // Neuigkeiten je Version (neueste oben)
 export const NEWS = [
+  { version: '1.18.0', punkte: ['Elternbereich → Profil des Kindes: neue Karte „Fehler und was die App daraus macht“. Sie zeigt die Themen mit den meisten Fehlern und dazu, ob das Thema gerade häufiger geübt, nachgeprüft oder wiederholt wird. Außerdem stehen dort die letzten Fehler im Einzelnen: Aufgabe, Antwort des Kindes, richtige Lösung.'] },
   { version: '1.17.1', punkte: ['Englisch: Hat das Gerät keine englische Stimme, liest die App Englisch nicht mehr vor (vorher sprach die deutsche Stimme z. B. „bird“ falsch aus). Hörübungen werden dann durch Leseübungen ersetzt.', 'Elternbereich → Einstellungen → Allgemein: „Englisch vorlesen“ (Automatisch / Immer / Nie) mit Knopf „Englische Stimme testen“.'] },
   { version: '1.17.0', punkte: ['Alle Aufgaben wurden neu geprüft – so, wie das Kind sie sieht und hört. Verbessert: Klammer-Aufgaben und negative Zahlen werden richtig vorgelesen, Geldbeträge mit zwei Nachkommastellen (1,30 €), echtes Minuszeichen, passendes Fahrzeug zur Geschwindigkeit, eindeutige Tabellenfragen.', 'Lesen: 6 neue, anspruchsvolle Texte mit je 4 Fragen bis Klasse 10 (z. B. Wem kann man glauben? Was ist nur ein Einzelfall? Was bedeutet ein Bild im Text?).'] },
   { version: '1.16.2', punkte: ['Merk-Seite im Heft: Das Ergebnis steht jetzt an der richtigen Stelle (43 + 19 = 62 statt „43 + 19 = ? 62“).', 'Vorlesen: Antwort-Zahlen wie „42“ werden nicht mehr als „zweiundvierzigster“ gelesen.'] },
