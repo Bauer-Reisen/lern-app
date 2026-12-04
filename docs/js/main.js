@@ -2,7 +2,8 @@
 import { h, knopf, zeige, welt, dialog } from './ui.js';
 import { ladeZustand, z, sichere, KINDER, KIND_INFO, ROLLE, APP_VERSION, holeBank, namenFehlen, schuljahr, klasseHeute } from './zustand.js';
 import { bitteDauerhaft, istHomescreen } from './speicher.js';
-import { setzeTempo, sprich } from './sprache.js';
+import { setzeTempo, sprich, ENGLISCH, englischOk } from './sprache.js';
+import { ZUSATZ_OPT } from './kern/knobel.js';
 import { zeigeKind } from './kind.js';
 import { zeigeEltern } from './eltern.js';
 import { zeigeTour, ungeseheneNews, zeigeNews, pruefeUpdate } from './hilfe.js';
@@ -21,6 +22,7 @@ export function pinHash(pin) {
 function start() {
   ladeZustand();
   setzeTempo(z().sprachTempo || 0.9);
+  ENGLISCH.modus = z().englisch || 'auto'; ZUSATZ_OPT.enHoeren = englischOk;
   if (!z().gesehen.news) { z().gesehen.news = APP_VERSION; sichere(); }
   bitteDauerhaft().then(ok => { z().dauerhaft = ok; sichere(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

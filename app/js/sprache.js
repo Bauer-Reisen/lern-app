@@ -15,6 +15,13 @@ export function stimmeFuer(sprache) {
   const liste = genau.length ? genau : grob;
   return liste.find(s => /premium|enhanced|erweitert|neural/i.test(s.name)) || liste.find(s => s.localService) || liste[0] || null;
 }
+// Englisch vorlesen: 'auto' (nur wenn das Gerät eine englische Stimme hat), 'aus', 'an' (Elternbereich)
+export const ENGLISCH = { modus: 'auto' };
+export function englischOk() {
+  if (ENGLISCH.modus === 'an') return true;
+  if (ENGLISCH.modus === 'aus') return false;
+  return !!stimmeFuer('en-GB');
+}
 export function stopp() { try { if (hat()) window.speechSynthesis.cancel(); } catch (e) { /* nichts */ } }
 
 let laufend = null;

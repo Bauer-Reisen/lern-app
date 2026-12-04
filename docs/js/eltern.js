@@ -10,7 +10,7 @@ import { zeigeStart, pinEingabe, pinHash, homescreenHinweis, BILDER, kinderEintr
 import { zeigeTour, zeigeNews, NEWS } from './hilfe.js';
 import { LF_TEXTE, LF_RICHTWERTE, woerter } from './inhalte/lesefluss.js';
 import { TRANSFER_NAMEN } from './inhalte/transfer.js';
-import { setzeTempo } from './sprache.js';
+import { setzeTempo, sprich, stimmeFuer, ENGLISCH } from './sprache.js';
 import { behaltensQuote, HEFT_NAME, HEFT_HINWEIS_MIN } from './heft.js';
 
 let reiter = 'uebersicht';
@@ -264,7 +264,14 @@ function einstellungen(el) {
   }
   const tempo = h('input', { type: 'range', min: '0.6', max: '1.2', step: '0.1', value: String(z().sprachTempo || 0.9) });
   tempo.addEventListener('change', () => { z().sprachTempo = Number(tempo.value); setzeTempo(z().sprachTempo); sichere(); });
+  // Englische Stimme: viele Geräte (z. B. Fire-Tablets) haben keine – dann spricht die deutsche Stimme Englisch falsch aus
+  const enWahl = h('select', null, ...[['auto', 'Automatisch (nur wenn das Gerät eine englische Stimme hat)'], ['an', 'Immer vorlesen'], ['aus', 'Nie vorlesen (nur Lese-Übungen)']].map(([w, t]) => h('option', { value: w }, t)));
+  enWahl.value = z().englisch || 'auto';
+  enWahl.addEventListener('change', () => { z().englisch = enWahl.value; ENGLISCH.modus = enWahl.value; sichere(); zeigeEltern('einst'); });
+  const enStatus = h('div', { class: 'leise' }, stimmeFuer('en-GB') ? 'Auf diesem Gerät wurde eine englische Stimme gefunden: ' + stimmeFuer('en-GB').name + '. Bitte mit „Stimme testen“ anhören – klingt „bird“ nicht englisch, stelle auf „Nie vorlesen“.' : 'Auf diesem Gerät wurde keine englische Stimme gefunden. Englisch-Hörübungen sind deshalb ausgeschaltet; Englisch wird nur gelesen.');
   el.appendChild(h('div', { class: 'karte' }, h('h2', null, 'Allgemein'), h('label', null, 'Vorlese-Tempo'), tempo,
+    h('label', null, 'Englisch vorlesen'), enWahl, enStatus,
+    knopf('🔊 Englische Stimme testen', () => sprich('bird. house. Thank you very much.', null, 'en-GB'), 'zweit'),
     knopf('Namen und Klassen ändern', () => kinderEintragen(() => zeigeEltern('einst')), 'zweit'),
     knopf('Eltern-PIN ändern', () => pinEingabe('Neue PIN', '4 Ziffern', (p) => pinEingabe('Neue PIN wiederholen', '', (p2) => { if (p === p2) { z().pin = pinHash(p); sichere(); } zeigeEltern('einst'); }, () => zeigeEltern('einst')), () => zeigeEltern('einst')), 'zweit')));
 }

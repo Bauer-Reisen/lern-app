@@ -16,6 +16,10 @@ export const ZUSATZ = {
   EN: { feld: 'en', teil: 'en', name: 'Englisch', stufen: EN_STUFEN, erzeuge: enAufgabe },
   WW: { feld: 'ww', teil: 'ww', name: 'Wissen und Welt', stufen: WW_STUFEN, erzeuge: wwAufgabe },
 };
+// Englisch-Hörübungen brauchen eine englische Stimme auf dem Gerät. Die App setzt enHoeren() (sonst liest die deutsche
+// Stimme „bird“ wie ein deutsches Wort vor – unbrauchbar). Ohne Stimme: nur Lese-/Schreibformen.
+export const ZUSATZ_OPT = { enHoeren: () => true };
+const HOER_ARTEN = ['hoerBild', 'hoerZahl', 'sprechen'];
 // Einmal-Erklärung je Aufgabenart (mit Beispiel): erklärt nur das Format, nicht die Lösung
 const KARTEN = {
   'KN:folge': 'So geht’s: Die Bilder wiederholen sich in einem Muster. Beispiel: 🍎 ⭐ 🍎 ⭐ 🍎 … als Nächstes kommt ⭐.',
@@ -52,7 +56,8 @@ export function zusatzAuftrag(app, key, lsStart) {
   const c = 0.25, q = (ZIEL - c) / (1 - c);
   const ziel = leicht ? K.ls - 15 : K.ls - S * Math.log(q / (1 - q));
   const r = rngAus(Z.feld, K.nr, Math.round(K.ls * 10));
-  const kand = Z.stufen.map(st => ({ st, d: Math.abs(st.ls - ziel) + 4 * r.u() + (K.zuletzt.includes(st.id) ? 6 : 0) })).sort((a, b) => a.d - b.d);
+  const stufen = key === 'EN' && !ZUSATZ_OPT.enHoeren() ? Z.stufen.filter(st => HOER_ARTEN.indexOf(st.art) < 0) : Z.stufen;
+  const kand = stufen.map(st => ({ st, d: Math.abs(st.ls - ziel) + 4 * r.u() + (K.zuletzt.includes(st.id) ? 6 : 0) })).sort((a, b) => a.d - b.d);
   const st = kand[0].st;
   K.zuletzt = [st.id, ...K.zuletzt].slice(0, 3);
   K.nutz = K.nutz || {}; K.nutz[st.id] = (K.nutz[st.id] || 0) + 1;

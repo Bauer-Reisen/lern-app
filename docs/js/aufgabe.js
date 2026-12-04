@@ -1,7 +1,7 @@
 // Zeigt eine Aufgabe an und liefert die Antwort. modus: 'test' (keine Rückmeldung) oder 'ueben'
 // (erst Hinweis, dann Lösung mit kurzer Erklärung). Die Zeit läuft ab dem Ende des Vorlesens.
 import { h, knopf, dialog } from './ui.js';
-import { sprich, stopp, fuerStimme, LANGSAM } from './sprache.js';
+import { sprich, stopp, fuerStimme, LANGSAM, englischOk } from './sprache.js';
 import { istRichtig } from './ablauf.js';
 import { balkenModell, nackt } from './inhalte/schema.js';
 import { zf } from './inhalte/werkzeug.js';
@@ -58,8 +58,10 @@ export function zeigeAufgabe(ziel, auf, opt) {
   }
   if (auf.frage && !(istHV && auf.hvFrage)) inhalt.appendChild(h('div', { class: 'frage' }, auf.frage));
   if (istHV && auf.hvFrage) inhalt.appendChild(h('div', { class: 'frage' }, auf.frage || ''));
-  if (opt.kind === 'sternwarte' && (auf.vorlesen === 'aufWunsch' || (auf.vorlesen === 'alles' && !istHV))) kopf.appendChild(nochmalKnopf());
-  if (opt.kind === 'insel' && !istHV) kopf.appendChild(nochmalKnopf());
+  // Englisch ohne englische Stimme auf dem Gerät: gar nicht vorlesen (die deutsche Stimme spricht es falsch aus)
+  const stumm = !!auf.sprache && String(auf.sprache).indexOf('en') === 0 && !englischOk();
+  if (!stumm && opt.kind === 'sternwarte' && (auf.vorlesen === 'aufWunsch' || (auf.vorlesen === 'alles' && !istHV))) kopf.appendChild(nochmalKnopf());
+  if (!stumm && opt.kind === 'insel' && !istHV) kopf.appendChild(nochmalKnopf());
 
   // Balkenmodell (Sachaufgaben)
   let balken = null;
@@ -124,7 +126,7 @@ export function zeigeAufgabe(ziel, auf, opt) {
   ziel.innerHTML = '';
   ziel.appendChild(h('div', { class: 'karte' }, kopf, inhalt, balken, eingabe, unten, rueck, bereich));
   // Vorlesen
-  const lesen = (auf.vorlesen === 'alles') || istHV;
+  const lesen = !stumm && ((auf.vorlesen === 'alles') || istHV);
   if (lesen) sprich(sprechText, nachVorlesen, auf.sprache); else nachVorlesen();
   const f = leseEingabe(); if (f && !lesen) setTimeout(() => { try { f.focus(); } catch (e) { /* */ } }, 50);
 
